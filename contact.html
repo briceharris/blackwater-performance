@@ -9,6 +9,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 </head>
 <body>
 
@@ -50,6 +54,12 @@
       <div class="card" data-animate style="padding:40px;">
         <h3 style="font-size:1.3rem; margin-bottom:24px;">Send a Message</h3>
         <form id="contact-form">
+          <!-- Web3Forms: get a free access key at https://web3forms.com (sent to the email you enter there) and paste it below -->
+          <input type="hidden" name="access_key" value="64b4c7b9-db60-4eae-a1c6-0744fd390759">
+          <input type="hidden" name="subject" value="New message from the Blackwater Performance website">
+          <input type="hidden" name="from_name" value="Blackwater Performance Website">
+          <!-- Honeypot spam trap: bots fill this in, people never see it -->
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
           <div class="form-grid">
             <div>
               <label for="name">Full Name</label>

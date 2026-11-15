@@ -95,16 +95,43 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  /* Contact form — placeholder submit handling until wired to a backend */
+  /* Contact form — sends submissions to the clinic email via Web3Forms
+     (access key lives in the hidden "access_key" input in contact.html) */
   const contactForm = document.querySelector('#contact-form');
   if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const status = document.querySelector('#form-status');
-      if (status) {
-        status.textContent = 'Thanks! This form is a skeleton placeholder — connect it to an email service or backend to receive messages.';
+      const button = contactForm.querySelector('button[type="submit"]');
+      const setStatus = (msg) => { if (status) status.textContent = msg; };
+
+      if (contactForm.access_key.value === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+        setStatus('The form is not connected yet — add the Web3Forms access key in contact.html.');
+        return;
       }
-      contactForm.reset();
+
+      button.disabled = true;
+      setStatus('Sending...');
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(contactForm)))
+        });
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+          setStatus("Thanks! Your message has been sent — we'll get back to you soon.");
+          contactForm.reset();
+        } else {
+          setStatus(result.message || 'Something went wrong. Please email or call us directly.');
+        }
+      } catch (err) {
+        setStatus('Could not send right now. Please email or call us directly.');
+      } finally {
+        button.disabled = false;
+      }
     });
   }
 });
