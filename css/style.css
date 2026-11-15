@@ -56,6 +56,7 @@ body {
   color: var(--white);
   line-height: 1.6;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img { max-width: 100%; display: block; }
@@ -302,12 +303,28 @@ body.nav-open {
     justify-content: flex-start;
     padding: 40px 24px;
     gap: 26px;
-    transform: translateX(100%);
-    transition: transform 0.3s ease;
     border-top: 1px solid rgba(255, 255, 255, 0.12);
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-12px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
   }
 
-  .nav-links.open { transform: translateX(0); }
+  .nav-links.open {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
+  }
+
+  .nav-links a {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
 
   .nav-toggle { display: flex; z-index: 1; }
 
@@ -1094,7 +1111,13 @@ textarea { resize: vertical; min-height: 130px; }
 
 .map-frame {
   aspect-ratio: 21 / 6;
-  min-height: 280px;
+}
+
+@media (max-width: 900px) {
+  .map-frame {
+    aspect-ratio: auto;
+    height: 300px;
+  }
 }
 
 .map-frame iframe { width: 100%; height: 100%; }

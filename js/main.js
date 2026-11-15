@@ -13,12 +13,25 @@ document.addEventListener('DOMContentLoaded', () => {
       toggle.setAttribute('aria-expanded', String(isOpen));
     });
 
+    toggle.setAttribute('aria-expanded', 'false');
+
+    const closeMenu = () => {
+      links.classList.remove('open');
+      toggle.classList.remove('active');
+      document.body.classList.remove('nav-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    };
+
     links.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        links.classList.remove('open');
-        toggle.classList.remove('active');
-        document.body.classList.remove('nav-open');
-      });
+      link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
+    });
+
+    window.matchMedia('(min-width: 901px)').addEventListener('change', (e) => {
+      if (e.matches) closeMenu();
     });
   }
 
