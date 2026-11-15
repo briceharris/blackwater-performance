@@ -47,34 +47,21 @@
   <div class="container">
     <div class="booking-layout">
 
-      <div class="booking-frame-wrap" data-animate>
-        <div class="booking-toolbar">
-          <span>Live availability &middot; powered by Jane</span>
-          <a href="https://blackwaterperformancept.janeapp.com/" target="_blank" rel="noopener" class="btn btn-outline" style="padding:8px 16px; font-size:0.8rem;">Open in New Tab</a>
+      <div class="booking-cta" data-animate>
+        <div class="booking-cta-content">
+          <span class="eyebrow">Online Booking</span>
+          <h2>Book Your Appointment</h2>
+          <p>Scheduling is handled through <strong>Jane</strong>, our secure online booking platform. Pick your service, choose a time that works for you, and you're all set.</p>
+          <ol class="booking-steps">
+            <li><span>1</span>Choose your service</li>
+            <li><span>2</span>Pick a day &amp; time</li>
+            <li><span>3</span>Confirm &mdash; you're booked</li>
+          </ol>
+          <a href="https://blackwaterperformancept.janeapp.com/" target="_blank" rel="noopener" class="btn btn-sand btn-block booking-cta-btn">Book on Jane &rarr;</a>
+          <p class="booking-cta-note">Opens in a new tab &middot; takes about 2 minutes</p>
         </div>
-
-        <!--
-          JaneApp booking widget embed.
-          Base clinic booking URL: https://blackwaterperformancept.janeapp.com/
-          To embed a specific provider's booking flow instead, use a URL like
-          https://blackwaterperformancept.janeapp.com/#staff_member/1/bio
-
-          NOTE: JaneApp blocks iframe embedding by default (X-Frame-Options / CSP).
-          To make this iframe render instead of a blank/blocked frame, log into
-          the JaneApp admin dashboard and go to:
-            Settings > Online Booking > Embedding / Widget
-          and add this website's domain to the allowed embed list. Jane also
-          provides an official "Add to your website" snippet under that same
-          settings page that can be swapped in here if preferred.
-        -->
-        <iframe
-          src="https://blackwaterperformancept.janeapp.com/"
-          title="Blackwater Performance online booking"
-          loading="lazy">
-        </iframe>
-
-        <div class="booking-note">
-          Having trouble with the calendar above? <a href="https://blackwaterperformancept.janeapp.com/" target="_blank" rel="noopener" style="color: var(--teal-300); font-weight:600;">Book directly on Jane &rarr;</a>
+        <div class="booking-cta-photo">
+          <img src="images/Surfwarmups.jpeg" alt="Dr. Reilly Lambert coaching surf warm-ups at the wave pool">
         </div>
       </div>
 
@@ -107,13 +94,12 @@
           <h3>Prefer to Call?</h3>
           <div class="info-row">
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.7a2 2 0 01-.5 2.1L8 9.7a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.9.3 1.8.5 2.7.6a2 2 0 011.7 2.1z"/></svg>
-            <div><strong>(757) 563-3162</strong></div>
+            <div><a href="tel:+17575633162"><strong>(757) 563-3162</strong></a></div>
           </div>
           <div class="info-row">
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg>
-            <div><strong>blackwaterperformancept@gmail.com</strong>We reply within 1 business day.</div>
+            <div><a href="mailto:blackwaterperformancept@gmail.com"><strong>blackwaterperformancept@gmail.com</strong></a>We reply within 1 business day.</div>
           </div>
-          <a href="https://blackwaterperformancept.janeapp.com/" target="_blank" rel="noopener" class="btn btn-primary btn-block mt-24">Book on Jane</a>
         </div>
       </aside>
 
@@ -161,15 +147,15 @@
         <ul>
           <li>Based in Takeover Athletics</li>
           <li>608 Norfolk Ave, Virginia Beach, VA</li>
-          <li>(757) 563-3162</li>
-          <li>blackwaterperformancept@gmail.com</li>
+          <li><a href="tel:+17575633162">(757) 563-3162</a></li>
+          <li><a href="mailto:blackwaterperformancept@gmail.com">blackwaterperformancept@gmail.com</a></li>
         </ul>
       </div>
     </div>
 
     <div class="footer-bottom">
       <span>&copy; 2026 Blackwater Performance. All rights reserved.</span>
-      <span><a href="contact.html">Privacy Policy</a> &middot; <a href="contact.html">Terms</a></span>
+      <span><a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms</a></span>
     </div>
   </div>
 </footer>

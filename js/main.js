@@ -72,6 +72,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* Only one video plays at a time */
+  const videos = document.querySelectorAll('video');
+  videos.forEach((video) => {
+    video.addEventListener('play', () => {
+      videos.forEach((other) => {
+        if (other !== video && !other.paused) other.pause();
+      });
+    });
+  });
+
   /* Contact form — placeholder submit handling until wired to a backend */
   const contactForm = document.querySelector('#contact-form');
   if (contactForm) {
