@@ -372,12 +372,18 @@ body.nav-open {
   align-items: center;
 }
 
-.hero h1 {
+.hero h1.eyebrow {
+  font-family: var(--font-body);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.hero .slogan {
   font-size: clamp(2.4rem, 5vw, 3.6rem);
   margin-bottom: 20px;
 }
 
-.hero h1 .highlight {
+.hero .slogan .highlight {
   color: var(--sand-300);
 }
 
